@@ -379,21 +379,21 @@ public class NeoxpAdvancedIntegrationTests : IDisposable
         _output.WriteLine("BuildAndInstallTool: pack");
         var (packExitCode, _, packError) = await _runCommand.RunDotNetCommand("pack", _neoxpProjectPath, "--configuration", _configuration, "--output", _outDirectory, "--no-build");
         packExitCode.Should().Be(0, packError);
-        var package = Directory.GetFiles(_outDirectory, "Neo.Express.*.nupkg").Single();
-        var toolVersion = Path.GetFileNameWithoutExtension(package)["Neo.Express.".Length..];
+        var package = Directory.GetFiles(_outDirectory, "Superboyiii.NeoExpress.Express.*.nupkg").Single();
+        var toolVersion = Path.GetFileNameWithoutExtension(package)["Superboyiii.NeoExpress.Express.".Length..];
 
         // Uninstall existing tool first (ignore errors if not installed)
         // Try to install the tool, if it fails try to update instead
         _output.WriteLine("BuildAndInstallTool: install");
-        var (toolInstallExitCode, _, toolInstallError) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "neo.express");
+        var (toolInstallExitCode, _, toolInstallError) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "Superboyiii.NeoExpress.Express");
         if (toolInstallExitCode != 0)
         {
             // If install failed, try update instead
             _output.WriteLine("BuildAndInstallTool: update");
-            var (toolUpdateExitCode, _, toolUpdateError) = await _runCommand.RunDotNetCommand("tool", "update", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "neo.express");
+            var (toolUpdateExitCode, _, toolUpdateError) = await _runCommand.RunDotNetCommand("tool", "update", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "Superboyiii.NeoExpress.Express");
             if (toolUpdateExitCode != 0)
             {
-                throw new InvalidOperationException($"Failed to install or update neo.express tool. Install error: {toolInstallError}. Update error: {toolUpdateError}");
+                throw new InvalidOperationException($"Failed to install or update Superboyiii.NeoExpress.Express tool. Install error: {toolInstallError}. Update error: {toolUpdateError}");
             }
         }
 

@@ -394,7 +394,7 @@ public class WorkflowValidationTests : IDisposable
         // Verify packages were created
         var packages = Directory.GetFiles(outDir, "*.nupkg");
         packages.Should().NotBeEmpty("at least one package should be created");
-        packages.Should().Contain(p => Path.GetFileName(p).StartsWith("Neo.Express"), "Neo.Express package should be created");
+        packages.Should().Contain(p => Path.GetFileName(p).StartsWith("Superboyiii.NeoExpress.Express"), "Superboyiii.NeoExpress.Express package should be created");
 
         _output.WriteLine($"✅ Pack validation passed - created {packages.Length} packages");
     }
