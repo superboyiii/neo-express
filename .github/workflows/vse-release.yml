@@ -44,7 +44,7 @@ jobs:
         npx vsce package --no-git-tag-version ${{ steps.nbgv.outputs.NpmPackageVersion }}
       env:
         EXTENSION_VERSION: ${{ steps.nbgv.outputs.NpmPackageVersion }}
-        NEO_EXPRESS_NUPKG: ${{ format('{0}/dist/Neo.Express.{1}.nupkg', github.workspace, steps.nbgv.outputs.NuGetPackageVersion) }}
+        NEO_EXPRESS_NUPKG: ${{ format('{0}/dist/Superboyiii.NeoExpress.Express.{1}.nupkg', github.workspace, steps.nbgv.outputs.NuGetPackageVersion) }}
 
     - name: Create Release
       uses: softprops/action-gh-release@v3

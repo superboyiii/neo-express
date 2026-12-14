@@ -62,7 +62,7 @@ jobs:
       working-directory: extentions/neo3-visual-tracker
       shell: bash
       run: |
-        nupkg="$(find "${GITHUB_WORKSPACE}/out" -maxdepth 1 -name 'Neo.Express.*.nupkg' -print -quit)"
+        nupkg="$(find "${GITHUB_WORKSPACE}/out" -maxdepth 1 -name 'Superboyiii.NeoExpress.Express.*.nupkg' -print -quit)"
         test -n "$nupkg"
         NEO_EXPRESS_NUPKG="$nupkg" npx vsce package --no-git-tag-version
         vsix="$(find . -maxdepth 1 -name 'neo3-visual-tracker-*.vsix' -print -quit)"
