@@ -188,15 +188,15 @@ public class NeoxpToolIntegrationTests : IDisposable
         var (packExitCode, _, _) = await _runCommand.RunDotNetCommand("pack", _neoxpProjectPath, "--configuration", _configuration, "--output", _outDirectory, "--no-build", "--verbosity", "normal");
         packExitCode.Should().Be(0, "pack should succeed");
 
-        // Verify neo.express package exists
+        // Verify Superboyiii.NeoExpress.Express package exists
         var packages = Directory.GetFiles(_outDirectory, "*.nupkg")
-            .Where(file => Path.GetFileName(file).StartsWith("Neo.Express", StringComparison.OrdinalIgnoreCase))
+            .Where(file => Path.GetFileName(file).StartsWith("Superboyiii.NeoExpress.Express", StringComparison.OrdinalIgnoreCase))
             .ToArray();
-        packages.Should().ContainSingle("exactly one neo.express package should be created");
-        var toolVersion = Path.GetFileNameWithoutExtension(packages.Single())["Neo.Express.".Length..];
+        packages.Should().ContainSingle("exactly one Superboyiii.NeoExpress.Express package should be created");
+        var toolVersion = Path.GetFileNameWithoutExtension(packages.Single())["Superboyiii.NeoExpress.Express.".Length..];
 
         // Install neoxp tool to a local tool path to avoid mutating global state
-        var (toolInstallExitCode, _, toolInstallError) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "neo.express");
+        var (toolInstallExitCode, _, toolInstallError) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "Superboyiii.NeoExpress.Express");
 
         // Handle various installation scenarios
         if (toolInstallExitCode != 0)
@@ -206,11 +206,11 @@ public class NeoxpToolIntegrationTests : IDisposable
                 toolInstallError.Contains("file or directory with the same name already exists"))
             {
                 _output.WriteLine("Tool already exists, trying to update...");
-                var (toolUpdateExitCode, _, _) = await _runCommand.RunDotNetCommand("tool", "update", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "neo.express");
+                var (toolUpdateExitCode, _, _) = await _runCommand.RunDotNetCommand("tool", "update", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "Superboyiii.NeoExpress.Express");
                 if (toolUpdateExitCode != 0)
                 {
                     _output.WriteLine("Update failed, trying reinstall...");
-                    var (toolReinstallExitCode, _, _) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "neo.express");
+                    var (toolReinstallExitCode, _, _) = await _runCommand.RunDotNetCommand("tool", "install", "--add-source", _outDirectory, "--verbosity", "normal", "--tool-path", _toolDirectory, "--version", toolVersion, "Superboyiii.NeoExpress.Express");
                     toolReinstallExitCode.Should().Be(0, "tool reinstall should succeed");
                 }
             }

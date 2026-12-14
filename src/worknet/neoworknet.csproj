@@ -3,7 +3,7 @@
         <AssemblyName>neo-worknet</AssemblyName>
         <Description></Description>
         <OutputType>Exe</OutputType>
-        <PackageId>Neo.WorkNet</PackageId>
+        <PackageId>Superboyiii.NeoExpress.WorkNet</PackageId>
         <PackAsTool>true</PackAsTool>
         <RootNamespace>NeoWorkNet</RootNamespace>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>

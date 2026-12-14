@@ -55,13 +55,13 @@ jobs:
       run: dotnet pack neo-express.sln --configuration ${{ env.CONFIGURATION }} --output ./out --no-build --verbosity normal
 
     - name: Install neodebug tool
-      run: dotnet tool install --add-source ./out --verbosity normal --global --version ${{ steps.nbgv.outputs.NuGetPackageVersion }} neo.debug
+      run: dotnet tool install --add-source ./out --verbosity normal --global --version ${{ steps.nbgv.outputs.NuGetPackageVersion }} Superboyiii.NeoExpress.Debug
 
     - name: Test Version Command (neodebug)
       run: neodebug --version
 
     - name: Install neoxp tool
-      run: dotnet tool install --add-source ./out --verbosity normal --global --version ${{ steps.nbgv.outputs.NuGetPackageVersion }} neo.express
+      run: dotnet tool install --add-source ./out --verbosity normal --global --version ${{ steps.nbgv.outputs.NuGetPackageVersion }} Superboyiii.NeoExpress.Express
 
     - name: Test Create Command (neoxp)
       run: neoxp create --force

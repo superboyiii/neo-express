@@ -4,7 +4,7 @@
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <AssemblyName>neo-collector</AssemblyName>
         <Nullable>enable</Nullable>
-        <PackageId>Neo.Collector</PackageId>
+        <PackageId>Superboyiii.NeoExpress.Collector</PackageId>
         <RootNamespace>Neo.Collector</RootNamespace>
         <ImplicitUsings>disable</ImplicitUsings>
         <TargetFramework>net11.0</TargetFramework>
