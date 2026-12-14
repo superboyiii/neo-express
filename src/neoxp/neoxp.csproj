@@ -3,7 +3,7 @@
         <AssemblyName>neoxp</AssemblyName>
         <Description>neo-express is a Neo developer blockchain tool</Description>
         <OutputType>Exe</OutputType>
-        <PackageId>Neo.Express</PackageId>
+        <PackageId>Superboyiii.NeoExpress.Express</PackageId>
         <PackAsTool>true</PackAsTool>
         <RootNamespace>NeoExpress</RootNamespace>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>

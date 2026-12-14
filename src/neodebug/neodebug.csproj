@@ -3,7 +3,7 @@
         <AssemblyName>neodebug</AssemblyName>
         <Description>Source-level (Debug Adapter Protocol) debugger for Neo N3 smart contracts</Description>
         <OutputType>Exe</OutputType>
-        <PackageId>Neo.Debug</PackageId>
+        <PackageId>Superboyiii.NeoExpress.Debug</PackageId>
         <PackAsTool>true</PackAsTool>
         <RootNamespace>NeoDebug</RootNamespace>
     </PropertyGroup>

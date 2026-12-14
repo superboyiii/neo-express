@@ -2,7 +2,7 @@
     <PropertyGroup>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <PackageId>Neo.BlockchainToolkit</PackageId>
+        <PackageId>Superboyiii.NeoExpress.BlockchainToolkit</PackageId>
         <RootNamespace>Neo.BlockchainToolkit</RootNamespace>
         <DebugType>portable</DebugType>
     </PropertyGroup>

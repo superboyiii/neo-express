@@ -5,7 +5,7 @@
         <Description>neo-test-runner is a utility for executing contract unit tests in an emulated Neo blockchain environment</Description>
         <Nullable>enable</Nullable>
         <OutputType>Exe</OutputType>
-        <PackageId>Neo.Test.Runner</PackageId>
+        <PackageId>Superboyiii.NeoExpress.Test.Runner</PackageId>
         <PackAsTool>true</PackAsTool>
         <RootNamespace>Neo.Test.Runner</RootNamespace>
         <EmbedUntrackedSources>true</EmbedUntrackedSources>

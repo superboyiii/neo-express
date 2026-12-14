@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <AssemblyName>neo-build-tasks</AssemblyName>
-        <PackageId>Neo.BuildTasks</PackageId>
+        <PackageId>Superboyiii.NeoExpress.BuildTasks</PackageId>
         <!-- Clear the repo-wide TargetFramework so this package builds both task assemblies. -->
         <TargetFramework></TargetFramework>
         <TargetFrameworks>net11.0;netstandard2.0</TargetFrameworks>
